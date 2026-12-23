@@ -1,9 +1,4 @@
 {
-  "mods": {
-    "berbers": {
-      "sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
-      "version": "0.7.3"
-    }
-  },
-  "schema": "garrison.publisher/v1"
+  "schema": "garrison.publisher/v1",
+  "mods": {}
 }

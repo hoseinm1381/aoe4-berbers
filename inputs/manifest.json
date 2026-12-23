@@ -1,8 +1,0 @@
-{
-  "schema": "berbers.repository-inputs/v2",
-  "native_directory": "inputs/native",
-  "native_manifest": "inputs/native-manifest.json",
-  "editable_directory": "authoring",
-  "editable_manifest": "source/master-index.json",
-  "separate_downloads_required": false
-}
