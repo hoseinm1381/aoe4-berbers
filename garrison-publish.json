@@ -1,4 +1,14 @@
 {
-  "schema": "garrison.publisher/v1",
-  "mods": {}
+  "mods": {
+    "berbers": {
+      "sha256": "a342f6576b45b65aa0b177fda2da41815396ea76f2452ff6315bc891f7bc9601",
+      "tags": [
+        "civilization",
+        "berbers",
+        "north-africa"
+      ],
+      "version": "0.9.9"
+    }
+  },
+  "schema": "garrison.publisher/v1"
 }
