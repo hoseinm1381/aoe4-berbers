@@ -1,0 +1,29 @@
+{
+  "id": "berbers",
+  "mod_key": "berbers",
+  "version": "0.9.10",
+  "date": "2026-12-24",
+  "owner": "5fe8767cca3a4e649e20c9527cf014ec",
+  "base": {
+    "name": "berbers-0.9.9.zip",
+    "version": "0.9.9",
+    "tag": "berbers-v0.9.9",
+    "zip": "a342f6576b45b65aa0b177fda2da41815396ea76f2452ff6315bc891f7bc9601",
+    "sga": "836242c48750f0210bc063cab574c0853463cd6b17c565d48e935eb44e982547"
+  },
+  "simulation": "scar/garrison/berbers/garrison_civ_ai.scar",
+  "members": {
+    "scar/garrison/berbers/garrison_civ_ai.scar": "ccaca46fd3845cf58a690bed785087405b560635773c662dfcd20c1b2313f146",
+    "ui/icons/garrison/berbers/presentation_060/flag_list_small.rrtex": "d4ce866953b638eb200b12d36d0f000c0b475c3b89c06944147ff7ea7d7a5f70",
+    "ui/images/garrison/berbers/presentation_011/flag_fade.rrtex": "d84b72ffb02efd7254e2815cfd888aa33db9d232b9c6c95dc0dc3c2bd17f73a1",
+    "ui/images/garrison/berbers/presentation_011/flag_list.rrtex": "339a3aeac32e9ab50ce5b83f708b7883e0e1feef7eeb74b4b85f6fd41639dba0",
+    "ui/images/garrison/berbers/presentation_011/flag_list_small.rrtex": "02e0b3e18294c5ed6bd213a923112bae4eb296f2ed50561badd9adf051260a5d",
+    "ui/images/garrison/berbers/presentation_011/flag_loading.rrtex": "a279720516f6f0a8ce6973090f81d7d2006a7938a8b2d4b6426451be9f0566d1",
+    "ui/images/garrison/berbers/presentation_011/flag_mastery.rrtex": "e55ddfea0b21ccbc3f779dc94726849004f4514a5bc88e89f4b892bed19c6a2a",
+    "ui/images/garrison/berbers/presentation_011/flag_pattern.rrtex": "aac07be4b0c7760698ba14cd50eb1ac9d2770f28f2cbc261f04023370cf7921e",
+    "ui/images/garrison/berbers/presentation_011/flag_secondary.rrtex": "23dfbaf10d2d688bdeae8b9667eaf4f40806d9c592e474d0e37842ce401b2e5b",
+    "ui/images/garrison/berbers/presentation_011/flag_secondary_small.rrtex": "e83a42ac5888bcfa9aee3c0b2f494bebf99164704c20668089224491bbdd815d",
+    "ui/images/garrison/berbers/presentation_060/flag_background.rrtex": "9eef0aaa917a80d6015e6a6a3f42a8dda0324c5029962ace48ecb37eb54c9745"
+  },
+  "changes": "Uses world positions for AI construction and stable unit order for AI choices. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+}
