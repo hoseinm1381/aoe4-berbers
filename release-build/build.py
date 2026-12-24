@@ -166,18 +166,27 @@ def assemble(tool, base, work):
     return manifest, result
 
 
-def package(base, path, manifest, archive):
+def package(base, path, manifest, archive, *, release=RECIPE):
     details = manifest["details"]
-    version = RECIPE["version"]
-    details.update(version=version, updated=RECIPE["date"], changelog=RECIPE["changes"])
+    version = release["version"]
+    details.update(version=version, updated=release["date"], changelog=release["changes"])
     prefix = RECIPE["id"] + "/"
+    old_cover = prefix + details["cover"]
+    cover = HERE / "catalog-flag.webp"
+    if "cover_sha256" in release:
+        require(details["cover"] == "cover.png" and digest(cover) == release["cover_sha256"],
+                "Unexpected catalog cover")
+        details["cover"] = "cover.webp"
     with zipfile.ZipFile(base) as src, zipfile.ZipFile(path, "x") as dst:
         for name in sorted(src.namelist()):
-            info = zipfile.ZipInfo(name, (2026, 12, 24, 0, 0, 0))
+            replace_cover = "cover_sha256" in release and name == old_cover
+            info = zipfile.ZipInfo(prefix + details["cover"] if replace_cover else name, (2026, 12, 24, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 0
             info.external_attr = 32
-            if name == prefix + manifest["members"][0]["path"]:
+            if replace_cover:
+                dst.writestr(info, cover.read_bytes())
+            elif name == prefix + manifest["members"][0]["path"]:
                 with archive.open("rb") as raw, dst.open(info, "w") as out:
                     shutil.copyfileobj(raw, out)
             elif name == prefix + "garrison.json":
@@ -193,6 +202,9 @@ def package(base, path, manifest, archive):
     with zipfile.ZipFile(path) as candidate:
         require(candidate.testzip() is None, "ZIP readback failed")
         require(json.loads(candidate.read(prefix + "garrison.json")) == manifest, "Manifest mismatch")
+        if "cover_sha256" in release:
+            require(old_cover not in candidate.namelist()
+                    and candidate.read(prefix + details["cover"]) == cover.read_bytes(), "Cover readback failed")
         with candidate.open(prefix + manifest["members"][0]["path"]) as stream:
             require(hashlib.file_digest(stream, "sha256").hexdigest()
                     == manifest["members"][0]["sha256"], "Packaged SGA mismatch")
