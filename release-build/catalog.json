@@ -1,0 +1,12 @@
+{
+  "version": "0.9.12",
+  "date": "2026-12-24",
+  "changes": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged.",
+  "base": {
+    "name": "berbers-0.9.11.zip",
+    "version": "0.9.11",
+    "zip": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
+    "sga": "4cfef09973eece9ec87ea3603c582df833b4becb13813972a29a07b8aa975e4d"
+  },
+  "cover_sha256": "9d3f0fcb3f5ba974f3234294e161a497607c69f86fc1fd189d3bc6eb6a5b2fd5"
+}
